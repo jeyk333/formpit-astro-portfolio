@@ -2,6 +2,8 @@
 
 A one-page portfolio for developers, built with Astro: hero, selected work, experience and a working contact form. The site is fully static, with no adapter, server or API route. Messages are delivered by [Formpit](https://formpit.com), a form backend with a reply inbox: you get each message by email and can reply from the dashboard.
 
+**Live demo:** [formpit-astro-portfolio.vercel.app](https://formpit-astro-portfolio.vercel.app)
+
 ![Screenshot of the template](./screenshot.png)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fjeyk333%2Fformpit-astro-portfolio&env=PUBLIC_FORMPIT_FORM_ID&envDescription=Your%20Formpit%20form%20id%2C%20the%20last%20part%20of%20your%20endpoint%20URL&envLink=https%3A%2F%2Fformpit.com)
