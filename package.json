@@ -1,0 +1,17 @@
+{
+  "name": "formpit-astro-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Astro developer portfolio with a working contact form. No backend: messages go to Formpit.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "astro": "^7.5.1"
+  }
+}

@@ -1,0 +1,68 @@
+---
+import { site } from "../site.config";
+// Submissions go straight to Formpit: no API route, no server code.
+// Get a free form id at https://formpit.com and set PUBLIC_FORMPIT_FORM_ID.
+const endpoint = `https://formpit.com/f/${site.formpitFormId}`;
+---
+<!-- action + method keep the form working without JavaScript. -->
+<form id="contact-form" action={endpoint} method="POST">
+  <div class="row">
+    <label>Name <input type="text" name="name" autocomplete="name" required maxlength="100" /></label>
+    <label>Email <input type="email" name="email" autocomplete="email" required spellcheck="false" /></label>
+  </div>
+  <label>What's this about?
+    <select name="reason">
+      {site.contact.reasons.map((r) => <option>{r}</option>)}
+    </select>
+  </label>
+  <label>Message
+    <textarea name="message" rows="5" required maxlength="5000" placeholder="A few lines is plenty."></textarea>
+  </label>
+
+  <!-- Subject line of the email you receive -->
+  <input type="hidden" name="_subject" value={`New message from ${site.name}'s portfolio`} />
+  <!-- Honeypot: bots fill this in, people never see it -->
+  <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <button type="submit" class="btn btn-block">Send message</button>
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+
+<div class="sent" hidden>
+  <h3>Thanks, your message is on its way.</h3>
+  <p>I'll reply by email soon.</p>
+  <button type="button" class="btn btn-ghost send-another">Send another message</button>
+</div>
+
+<script>
+  // Sends with fetch so the visitor stays on the page.
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const sent = document.querySelector<HTMLElement>(".sent");
+  if (form && sent) {
+    const status = form.querySelector<HTMLElement>(".status")!;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      button.disabled = true;
+      button.textContent = "Sending…";
+      status.textContent = "";
+      try {
+        const res = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong.");
+        form.reset();
+        form.hidden = true;
+        sent.hidden = false;
+      } catch (err) {
+        status.textContent = `${err instanceof Error ? err.message : "Something went wrong."} Please try again.`;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Send message";
+      }
+    });
+    sent.querySelector(".send-another")?.addEventListener("click", () => {
+      sent.hidden = true;
+      form.hidden = false;
+    });
+  }
+</script>
